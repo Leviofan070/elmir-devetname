@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Balaca Şahzadənin Bayramı — Elmir</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -20,7 +20,55 @@
             align-items: center;
             min-height: 100vh;
             padding: 14px;
+            overflow-x: hidden;
         }
+
+        /* Saytın üzərində uçan effektlər */
+        .flying-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+        }
+        .fly-particle {
+            position: absolute;
+            bottom: -50px;
+            font-size: 22px;
+            opacity: 0;
+            animation: flyUp linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+        }
+        .fly-particle:nth-child(1) { left: 6%;  font-size: 26px; animation-duration: 9s;   animation-delay: 0s; }
+        .fly-particle:nth-child(2) { left: 18%; font-size: 18px; animation-duration: 7.5s; animation-delay: 2s; }
+        .fly-particle:nth-child(3) { left: 31%; font-size: 24px; animation-duration: 10s;  animation-delay: 4s; }
+        .fly-particle:nth-child(4) { left: 46%; font-size: 16px; animation-duration: 8s;   animation-delay: 1s; }
+        .fly-particle:nth-child(5) { left: 61%; font-size: 26px; animation-duration: 9.5s; animation-delay: 3s; }
+        .fly-particle:nth-child(6) { left: 75%; font-size: 20px; animation-duration: 7.8s; animation-delay: 5s; }
+        .fly-particle:nth-child(7) { left: 86%; font-size: 24px; animation-duration: 10.5s;animation-delay: 1.5s; }
+        .fly-particle:nth-child(8) { left: 94%; font-size: 18px; animation-duration: 8.5s; animation-delay: 3.8s; }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-8deg) scale(0.9);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(-52vh) translateX(18px) rotate(8deg) scale(1.05);
+                opacity: 0.92;
+            }
+            88% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(-14px) rotate(-6deg) scale(1);
+                opacity: 0;
+            }
+        }
+
         .invitation-card {
             width: 100%;
             max-width: 460px;
@@ -29,6 +77,7 @@
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(212, 175, 55, 0.45);
             overflow: hidden;
             position: relative;
+            z-index: 5;
         }
 
         /* Üst bayram hissəsi */
@@ -102,9 +151,9 @@
             margin: 0 auto;
         }
 
-        /* Şəkil bölməsi — bir şəkil görünür, sağa-sola sürüşdürülür */
+        /* Şəkil bölməsi */
         .showcase-section {
-            padding: 24px 20px 14px;
+            padding: 24px 20px 18px;
             text-align: center;
         }
         .section-label {
@@ -120,13 +169,13 @@
             position: relative;
             width: 100%;
             max-width: 340px;
-            height: 340px;
+            height: 390px;
             margin: 0 auto 14px;
             border-radius: 24px;
             overflow: hidden;
             border: 4px solid #eab308;
             box-shadow: 0 14px 28px rgba(15, 41, 74, 0.18);
-            background: #f1f5f9;
+            background: #0f294a;
             touch-action: pan-y;
             cursor: grab;
         }
@@ -143,22 +192,33 @@
             min-width: 100%;
             height: 100%;
             flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
         }
         .slide-item img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center top;
+            object-fit: contain;
+            border-radius: 18px;
             display: block;
             pointer-events: none;
+        }
+
+        .photo-counter {
+            font-size: 12px;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 8px;
         }
 
         .slider-controls {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            margin-bottom: 14px;
+            gap: 12px;
+            margin-bottom: 10px;
         }
         .nav-btn {
             width: 38px;
@@ -182,11 +242,14 @@
         .dots-box {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            max-width: 220px;
         }
         .dot {
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: #cbd5e1;
             border: none;
@@ -194,34 +257,68 @@
             transition: all 0.25s ease;
         }
         .dot.active {
-            width: 22px;
+            width: 20px;
             border-radius: 999px;
             background: #d97706;
         }
 
+        /* Elmir adı gözəl əl yazması */
         .child-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 28px;
-            font-weight: 800;
+            font-family: 'Great Vibes', cursive;
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.15;
             color: #0f294a;
+            margin-top: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 6px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Geri sayım */
+        .countdown-box {
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #eab308;
+            border-radius: 20px;
+            padding: 14px 12px;
+            margin: 6px auto 10px;
+            max-width: 360px;
+            box-shadow: 0 8px 18px rgba(217, 119, 6, 0.12);
+        }
+        .countdown-caption {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #92400e;
             margin-bottom: 10px;
         }
-        .badges {
-            display: flex;
-            justify-content: center;
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
         }
-        .badge {
-            background: linear-gradient(135deg, #fef9c3, #fef08a);
-            border: 1px solid #eab308;
+        .time-unit {
+            background: #ffffff;
+            border: 1px solid #fcd34d;
+            border-radius: 14px;
+            padding: 9px 4px;
+            box-shadow: 0 3px 8px rgba(15, 41, 74, 0.06);
+        }
+        .time-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f294a;
+            line-height: 1.1;
+        }
+        .time-lbl {
+            font-size: 10px;
+            font-weight: 600;
             color: #78350f;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 999px;
+            margin-top: 3px;
+            text-transform: uppercase;
         }
+
         .swipe-hint {
             font-size: 11px;
             color: #64748b;
@@ -297,6 +394,17 @@
 </head>
 <body>
 
+    <div class="flying-overlay" aria-hidden="true">
+        <div class="fly-particle">🎈</div>
+        <div class="fly-particle">✨</div>
+        <div class="fly-particle">🎉</div>
+        <div class="fly-particle">⭐</div>
+        <div class="fly-particle">🎈</div>
+        <div class="fly-particle">💙</div>
+        <div class="fly-particle">✨</div>
+        <div class="fly-particle">🎈</div>
+    </div>
+
     <div class="invitation-card">
         <div class="header-section">
             <div class="floating-item item-tl">🎈</div>
@@ -319,6 +427,8 @@
                 <div class="slider-track" id="sliderTrack"></div>
             </div>
 
+            <div class="photo-counter" id="photoCounter">1 / 1</div>
+
             <div class="slider-controls" id="sliderControls">
                 <button type="button" class="nav-btn" id="prevBtn" aria-label="Əvvəlki şəkil">‹</button>
                 <div class="dots-box" id="dotsBox"></div>
@@ -326,10 +436,29 @@
             </div>
 
             <div class="child-name">Elmir</div>
-            <div class="badges">
-                <span class="badge">1 yaş</span>
-                <span class="badge">Kiçik toy</span>
+
+            <div class="countdown-box" id="countdownBox">
+                <div class="countdown-caption">Bayram məclisinə qalan vaxt</div>
+                <div class="countdown-grid">
+                    <div class="time-unit">
+                        <div class="time-num" id="days">00</div>
+                        <div class="time-lbl">Gün</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-num" id="hours">00</div>
+                        <div class="time-lbl">Saat</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-num" id="minutes">00</div>
+                        <div class="time-lbl">Dəq</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-num" id="seconds">00</div>
+                        <div class="time-lbl">San</div>
+                    </div>
+                </div>
             </div>
+
             <div class="swipe-hint" id="swipeHint">Şəkilləri görmək üçün sağa-sola sürüşdürün</div>
         </div>
 
@@ -361,21 +490,53 @@
     </div>
 
     <script>
-        // GitHub-a yükləyə biləcəyiniz şəkil faylları (1-dən 6-ya qədər)
-        const candidateFiles = [
-            "elmir1.jpg", "elmir1.jpeg", "elmir1.png",
-            "elmir2.jpg", "elmir2.jpeg", "elmir2.png",
-            "elmir3.jpg", "elmir3.jpeg", "elmir3.png",
-            "elmir4.jpg", "elmir4.jpeg", "elmir4.png",
-            "elmir5.jpg", "elmir5.jpeg", "elmir5.png",
-            "elmir6.jpg", "elmir6.jpeg", "elmir6.png"
-        ];
+        // Geri sayım məntiqi: 20 Dekabr 2026, saat 18:00
+        const eventDate = new Date(2026, 11, 20, 18, 0, 0).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = eventDate - now;
+
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            if (diff <= 0) {
+                daysEl.textContent = "00";
+                hoursEl.textContent = "00";
+                minutesEl.textContent = "00";
+                secondsEl.textContent = "00";
+                document.querySelector(".countdown-caption").textContent = "Bayram məclisimiz başladı!";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(d).padStart(2, "0");
+            hoursEl.textContent = String(h).padStart(2, "0");
+            minutesEl.textContent = String(m).padStart(2, "0");
+            secondsEl.textContent = String(s).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 1-dən 11-ə qədər bütün şəkillər (elmir1 ... elmir11)
+        const candidateFiles = [];
+        for (let i = 1; i <= 11; i++) {
+            candidateFiles.push(`elmir${i}.jpg`, `elmir${i}.jpeg`, `elmir${i}.png`);
+        }
 
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
         const controls = document.getElementById("sliderControls");
         const hint = document.getElementById("swipeHint");
         const wrapper = document.getElementById("sliderWrapper");
+        const photoCounter = document.getElementById("photoCounter");
 
         let validImages = [];
         let currentIndex = 0;
@@ -434,6 +595,7 @@
             if (total === 0) return;
             currentIndex = (index + total) % total;
             track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            photoCounter.textContent = `${currentIndex + 1} / ${total}`;
 
             const dots = dotsBox.querySelectorAll(".dot");
             dots.forEach((d, i) => {
@@ -444,7 +606,6 @@
         document.getElementById("prevBtn").addEventListener("click", () => goToSlide(currentIndex - 1));
         document.getElementById("nextBtn").addEventListener("click", () => goToSlide(currentIndex + 1));
 
-        // Barmaq (touch) və maus ilə sağa-sola sürüşdürmə
         let startX = 0;
         let isDragging = false;
 
@@ -480,7 +641,6 @@
         });
 
         Promise.all(candidateFiles.map(checkImage)).then((results) => {
-            // Eyni nömrəli şəkillərdən yalnız ilk tapılanı götürək ki, təkrarlanmasın
             const seenNumbers = new Set();
             validImages = results.filter((src) => {
                 if (!src) return false;
