@@ -187,19 +187,23 @@
             width: 100%;
             height: 100%;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
         .slide-item {
-            min-width: 100%;
+            flex: 0 0 100%;
+            width: 100%;
             height: 100%;
-            flex-shrink: 0;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 6px;
         }
         .slide-item img {
-            width: 100%;
-            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
             object-fit: contain;
             border-radius: 18px;
             display: block;
@@ -245,7 +249,7 @@
             justify-content: center;
             gap: 6px;
             flex-wrap: wrap;
-            max-width: 220px;
+            max-width: 240px;
         }
         .dot {
             width: 8px;
@@ -427,7 +431,7 @@
                 <div class="slider-track" id="sliderTrack"></div>
             </div>
 
-            <div class="photo-counter" id="photoCounter">1 / 1</div>
+            <div class="photo-counter" id="photoCounter">1 / 11</div>
 
             <div class="slider-controls" id="sliderControls">
                 <button type="button" class="nav-btn" id="prevBtn" aria-label="Əvvəlki şəkil">‹</button>
@@ -525,76 +529,71 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // 1-dən 11-ə qədər bütün şəkillər (elmir1 ... elmir11)
-        const candidateFiles = [];
-        for (let i = 1; i <= 11; i++) {
-            candidateFiles.push(`elmir${i}.jpg`, `elmir${i}.jpeg`, `elmir${i}.png`);
-        }
-
+        // elmir1.jpg - elmir11.jpg ardıcıl slayd sistemi
+        const TOTAL_PHOTOS = 11;
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
-        const controls = document.getElementById("sliderControls");
-        const hint = document.getElementById("swipeHint");
         const wrapper = document.getElementById("sliderWrapper");
         const photoCounter = document.getElementById("photoCounter");
 
-        let validImages = [];
+        let slides = [];
         let currentIndex = 0;
 
-        function checkImage(src) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.onload = () => resolve(src);
-                img.onerror = () => resolve(null);
-                img.src = src + "?v=" + Date.now();
-            });
-        }
-
-        function renderSlider() {
+        function buildSlides() {
             track.innerHTML = "";
             dotsBox.innerHTML = "";
 
-            if (validImages.length === 0) {
-                validImages = ["https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600"];
-            }
-
-            validImages.forEach((src, idx) => {
+            for (let i = 1; i <= TOTAL_PHOTOS; i++) {
                 const slide = document.createElement("div");
                 slide.className = "slide-item";
 
                 const img = document.createElement("img");
-                img.src = src;
-                img.alt = "Elmir — şəkil " + (idx + 1);
+                img.src = `elmir${i}.jpg`;
+                img.alt = `Elmir — şəkil ${i}`;
+                img.onerror = function () {
+                    slide.style.display = "none";
+                    refreshActiveSlides();
+                };
 
                 slide.appendChild(img);
                 track.appendChild(slide);
-
-                if (validImages.length > 1) {
-                    const dot = document.createElement("button");
-                    dot.type = "button";
-                    dot.className = "dot" + (idx === 0 ? " active" : "");
-                    dot.setAttribute("aria-label", "Şəkil " + (idx + 1));
-                    dot.addEventListener("click", () => goToSlide(idx));
-                    dotsBox.appendChild(dot);
-                }
-            });
-
-            if (validImages.length <= 1) {
-                controls.style.display = "none";
-                hint.style.display = "none";
-            } else {
-                controls.style.display = "flex";
-                hint.style.display = "block";
             }
 
-            goToSlide(0);
+            refreshActiveSlides();
+        }
+
+        function refreshActiveSlides() {
+            slides = Array.from(track.querySelectorAll(".slide-item")).filter(
+                (el) => el.style.display !== "none"
+            );
+
+            dotsBox.innerHTML = "";
+            slides.forEach((_, idx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "dot" + (idx === currentIndex ? " active" : "");
+                dot.setAttribute("aria-label", `Şəkil ${idx + 1}`);
+                dot.addEventListener("click", () => goToSlide(idx));
+                dotsBox.appendChild(dot);
+            });
+
+            if (currentIndex >= slides.length) {
+                currentIndex = 0;
+            }
+            goToSlide(currentIndex);
         }
 
         function goToSlide(index) {
-            const total = validImages.length;
+            const total = slides.length;
             if (total === 0) return;
             currentIndex = (index + total) % total;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            // Görünən slaydlar arasında indeksi tapıb tam 100% sürüşdürək
+            const allSlides = Array.from(track.querySelectorAll(".slide-item"));
+            const targetSlide = slides[currentIndex];
+            const realPos = allSlides.indexOf(targetSlide);
+
+            track.style.transform = `translate3d(-${realPos * 100}%, 0, 0)`;
             photoCounter.textContent = `${currentIndex + 1} / ${total}`;
 
             const dots = dotsBox.querySelectorAll(".dot");
@@ -640,20 +639,7 @@
             }
         });
 
-        Promise.all(candidateFiles.map(checkImage)).then((results) => {
-            const seenNumbers = new Set();
-            validImages = results.filter((src) => {
-                if (!src) return false;
-                const cleanName = src.split("?")[0];
-                const match = cleanName.match(/elmir(\d+)/i);
-                if (match) {
-                    if (seenNumbers.has(match[1])) return false;
-                    seenNumbers.add(match[1]);
-                }
-                return true;
-            });
-            renderSlider();
-        });
+        buildSlides();
     </script>
 </body>
 </html>
