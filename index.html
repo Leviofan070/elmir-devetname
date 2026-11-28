@@ -194,16 +194,11 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             padding: 6px;
         }
         .slide-item img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
             border-radius: 18px;
             display: block;
@@ -317,6 +312,7 @@
             border: 1px solid #fcd34d;
             border-radius: 14px;
             padding: 9px 4px;
+            min-width: 0;
             box-shadow: 0 3px 8px rgba(15, 41, 74, 0.06);
         }
         .time-num {
@@ -461,4 +457,88 @@
                         <div class="time-lbl">Gün</div>
                     </div>
                     <div class="time-unit">
-                        <div class="time-num" id="
+                        <div class="time-num" id="hours">00</div>
+                        <div class="time-lbl">Saat</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-num" id="minutes">00</div>
+                        <div class="time-lbl">Dəq</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-num" id="seconds">00</div>
+                        <div class="time-lbl">San</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swipe-hint" id="swipeHint">Şəkilləri görmək üçün sağa-sola sürüşdürün</div>
+        </div>
+
+        <div class="details-section">
+            <div class="info-card">
+                <div class="info-icon">📅</div>
+                <div>
+                    <div class="info-title">Tarix və Saat</div>
+                    <div class="info-value">20 Dekabr 2026, saat 18:00</div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">🏛️</div>
+                <div>
+                    <div class="info-title">Məkan</div>
+                    <div class="info-value">Şəms Şadlıq Sarayı (Emerald Hall)</div>
+                </div>
+            </div>
+
+            <a href="https://maps.app.goo.gl/YVw8Mzb5uUzgGKpF8" target="_blank" rel="noopener noreferrer" class="map-btn">
+                📍 Məkanı Xəritədə Aç (Google Maps)
+            </a>
+        </div>
+
+        <div class="footer-box">
+            Əziz qonaqlarımızı səbirsizliklə gözləyirik!
+        </div>
+    </div>
+
+    <script>
+        // Geri sayım: 20 Dekabr 2026, saat 18:00 (+04:00)
+        const targetTimestamp = Date.parse("2026-12-20T18:00:00+04:00");
+
+        function updateCountdown() {
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+            const captionEl = document.querySelector(".countdown-caption");
+
+            const diff = targetTimestamp - Date.now();
+
+            if (isNaN(diff) || diff <= 0) {
+                daysEl.textContent = "00";
+                hoursEl.textContent = "00";
+                minutesEl.textContent = "00";
+                secondsEl.textContent = "00";
+                if (captionEl && diff <= 0) {
+                    captionEl.textContent = "Bayram məclisimiz başladı!";
+                }
+                return;
+            }
+
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+
+            daysEl.textContent = String(d).padStart(2, "0");
+            hoursEl.textContent = String(h).padStart(2, "0");
+            minutesEl.textContent = String(m).padStart(2, "0");
+            secondsEl.textContent = String(s).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // elmir1 - elmir11 üçün böyük və kiçik hərf uzantılarını yoxlayan sistem
+        const TOTAL_PHOTOS = 11;
+        const EXTENSIONS = [".jpg", ".JPG
