@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balaca Şahzadənin Bayramı - Elmir</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Balaca Şahzadənin Bayramı — Elmir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,221 +12,286 @@
             box-sizing: border-box;
         }
         body {
-            background-color: #f0f4f8;
+            background: radial-gradient(circle at top, #1d3557 0%, #0f172a 100%);
             font-family: 'Montserrat', sans-serif;
-            color: #333;
+            color: #1e293b;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 10px;
+            padding: 14px;
         }
         .invitation-card {
             width: 100%;
-            max-width: 480px;
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 460px;
+            background: #fffdf9;
+            border-radius: 28px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(212, 175, 55, 0.45);
             overflow: hidden;
             position: relative;
         }
+
+        /* Üst bayram hissəsi */
         .header-section {
-            background: linear-gradient(135deg, #e0f2fe 0%, #fae8ff 100%);
-            padding: 35px 20px 25px;
+            background: linear-gradient(155deg, #0f294a 0%, #1e4d8c 55%, #2b6cb0 100%);
+            padding: 36px 22px 30px;
             text-align: center;
             position: relative;
+            color: #ffffff;
+            border-bottom: 3px solid #eab308;
         }
-        .balloon-decor {
-            font-size: 28px;
+        .floating-item {
             position: absolute;
-            top: 15px;
-            left: 20px;
-            animation: float 3s ease-in-out infinite;
+            font-size: 26px;
+            user-select: none;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+            animation: floatSlow 3.4s ease-in-out infinite;
         }
-        .balloon-decor-2 {
-            font-size: 28px;
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            animation: float 2.5s ease-in-out infinite;
+        .item-tl { top: 14px; left: 16px; animation-delay: 0s; }
+        .item-tr { top: 14px; right: 16px; animation-delay: 0.9s; }
+        .item-bl { bottom: 10px; left: 18px; font-size: 20px; animation-delay: 1.5s; }
+        .item-br { bottom: 10px; right: 18px; font-size: 20px; animation-delay: 0.4s; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-9px) rotate(3deg); }
         }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+
+        .crown-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fef08a, #eab308);
+            font-size: 38px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.45);
         }
-        .crown-icon {
-            font-size: 50px;
-            margin-bottom: 5px;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-        }
-        .invitation-subtitle {
+        .family-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(254, 240, 138, 0.5);
+            color: #fef08a;
             font-size: 11px;
+            font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: #555;
-            margin-bottom: 8px;
-            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
         }
         .main-title {
             font-family: 'Playfair Display', serif;
-            font-size: 30px;
-            color: #1e293b;
+            font-size: 31px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #ffffff;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
             margin-bottom: 12px;
-            font-weight: 700;
+        }
+        .main-title span {
+            color: #fde047;
         }
         .description {
             font-size: 13px;
-            color: #475569;
-            line-height: 1.6;
-            padding: 0 15px;
+            line-height: 1.65;
+            color: #e2e8f0;
+            max-width: 380px;
+            margin: 0 auto;
         }
-        .section-heading {
-            font-family: 'Playfair Display', serif;
-            font-size: 14px;
-            letter-spacing: 1.5px;
-            color: #94a3b8;
+
+        /* Şəkil bölməsi — bir şəkil görünür, sağa-sola sürüşdürülür */
+        .showcase-section {
+            padding: 24px 20px 14px;
+            text-align: center;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin: 25px 0 15px;
-            text-align: center;
-            font-weight: 600;
+            color: #b45309;
+            margin-bottom: 14px;
         }
-        .profiles-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 0 20px 20px;
-            align-items: center;
-        }
-        .profile-card {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 20px;
+
+        .slider-wrapper {
+            position: relative;
             width: 100%;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-            text-align: center;
-            border: 1px solid #f1f5f9;
-        }
-        
-        /* Şəkilləri sağa-sola sürüşdürmək üçün səliqəli qalereya */
-        .photo-gallery {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 10px 5px 15px 5px;
-            margin-bottom: 15px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-        .photo-gallery::-webkit-scrollbar {
-            height: 6px;
-        }
-        .photo-gallery::-webkit-scrollbar-track {
-            background: #f1f5f9;
-            border-radius: 10px;
-        }
-        .photo-gallery::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-        
-        .profile-img-container {
-            min-width: 140px;
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
+            max-width: 340px;
+            height: 340px;
+            margin: 0 auto 14px;
+            border-radius: 24px;
             overflow: hidden;
-            border: 3px solid #d4af37;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            flex-shrink: 0;
-            background: #f8fafc;
-            scroll-snap-align: center;
+            border: 4px solid #eab308;
+            box-shadow: 0 14px 28px rgba(15, 41, 74, 0.18);
+            background: #f1f5f9;
+            touch-action: pan-y;
+            cursor: grab;
         }
-        .profile-img-container img {
+        .slider-wrapper:active {
+            cursor: grabbing;
+        }
+        .slider-track {
+            display: flex;
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Şəkil heç vaxt bürüşmür, tam səliqəli oturur */
-            object-position: center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        
-        .profile-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
+        .slide-item {
+            min-width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            pointer-events: none;
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #eab308;
+            background: #fffbeb;
+            color: #0f294a;
+            font-size: 18px;
             font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
         }
-        .badge-container {
+        .nav-btn:hover {
+            background: #eab308;
+            color: #ffffff;
+        }
+        .dots-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .dot.active {
+            width: 22px;
+            border-radius: 999px;
+            background: #d97706;
+        }
+
+        .child-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f294a;
+            margin-bottom: 10px;
+        }
+        .badges {
             display: flex;
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 8px;
         }
         .badge {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 6px 14px;
-            border-radius: 20px;
+            background: linear-gradient(135deg, #fef9c3, #fef08a);
+            border: 1px solid #eab308;
+            color: #78350f;
             font-size: 12px;
-            color: #475569;
-            font-weight: 600;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
         }
-        .event-details {
+        .swipe-hint {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        /* Məlumat bloku */
+        .details-section {
             background: #f8fafc;
-            padding: 25px 20px;
+            padding: 20px;
             border-top: 1px solid #e2e8f0;
         }
-        .detail-row {
+        .info-card {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
-            background: #fff;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #eab308;
+            border-radius: 16px;
             padding: 14px 16px;
-            border-radius: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            border: 1px solid #f1f5f9;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
-        .detail-icon {
-            font-size: 22px;
-            margin-right: 15px;
+        .info-icon {
+            font-size: 24px;
+            flex-shrink: 0;
         }
-        .detail-title {
-            font-size: 11px;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
-        .detail-value {
-            font-size: 13px;
+        .info-title {
+            font-size: 10px;
             font-weight: 700;
-            color: #1e293b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 3px;
         }
+        .info-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f294a;
+        }
+
         .map-btn {
             display: block;
             width: 100%;
-            background: #1e293b;
-            color: white;
+            margin-top: 16px;
+            padding: 15px 18px;
+            border-radius: 16px;
             text-align: center;
-            padding: 15px;
-            border-radius: 14px;
             text-decoration: none;
-            font-weight: 600;
             font-size: 14px;
-            margin-top: 20px;
-            box-shadow: 0 4px 15px rgba(30, 41, 59, 0.25);
-            transition: background 0.3s;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
+            box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .map-btn:hover {
-            background: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px rgba(29, 78, 216, 0.36);
         }
-        .footer-note {
+
+        .footer-box {
             text-align: center;
-            padding: 18px;
+            padding: 16px 20px;
             font-size: 12px;
-            color: #64748b;
-            background: #f8fafc;
-            border-top: 1px solid #e2e8f0;
-            font-weight: 500;
+            font-weight: 600;
+            color: #475569;
+            background: #fffdf9;
+            border-top: 1px solid #f1f5f9;
         }
     </style>
 </head>
@@ -234,64 +299,201 @@
 
     <div class="invitation-card">
         <div class="header-section">
-            <div class="balloon-decor">🎈</div>
-            <div class="balloon-decor-2">💙</div>
-            <div class="crown-icon">👑</div>
-            <div class="invitation-subtitle">Elçin ailəsi dəvət edir</div>
-            <h1 class="main-title">Balaca şahzadənin bayramı</h1>
-            <p class="description">Övladımızın ilk ad günü və kiçik toy məclisi. Bu sevinci sizinlə bölüşmək istəyirik.</p>
+            <div class="floating-item item-tl">🎈</div>
+            <div class="floating-item item-tr">🎉</div>
+            <div class="floating-item item-bl">✨</div>
+            <div class="floating-item item-br">💙</div>
+
+            <div class="crown-badge">👑</div>
+            <div class="family-tag">Elçin ailəsi dəvət edir</div>
+            <h1 class="main-title">Balaca şahzadənin <span>bayramı</span></h1>
+            <p class="description">
+                Övladımızın ilk ad günü və kiçik toy məclisində sizinlə bir arada olmaq, bu xoş günü birlikdə qeyd etmək istəyirik.
+            </p>
         </div>
 
-        <div class="section-heading">Bizim Şahzadə</div>
-        
-        <div class="profiles-container">
-            <div class="profile-card">
-                <!-- Sağa-sola sürüşdürülən şəkil qalereyası -->
-                <div class="photo-gallery">
-                    <div class="profile-img-container">
-                        <img src="elmir1.jpg.jpeg" alt="Elmir" onerror="this.src='elmir1.jpg.jpeg'">
-                    </div>
-                    <div class="profile-img-container">
-                        <img src="elmir2.jpg.jpeg" alt="Elmir" onerror="this.src='elmir2.jpg.jpeg'">
-                    </div>
-                    <div class="profile-img-container">
-                        <img src="elmir3.jpg.jpeg" alt="Elmir" onerror="this.src='elmir3.jpg.jpeg'">
-                    </div>
-                </div>
-                <div class="profile-name">Elmir</div>
-                <div class="badge-container">
-                    <span class="badge">1 yaş</span>
-                    <span class="badge">Kiçik toy</span>
-                </div>
+        <div class="showcase-section">
+            <div class="section-label">Bizim Balaca Şahzadə</div>
+
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slider-track" id="sliderTrack"></div>
             </div>
+
+            <div class="slider-controls" id="sliderControls">
+                <button type="button" class="nav-btn" id="prevBtn" aria-label="Əvvəlki şəkil">‹</button>
+                <div class="dots-box" id="dotsBox"></div>
+                <button type="button" class="nav-btn" id="nextBtn" aria-label="Növbəti şəkil">›</button>
+            </div>
+
+            <div class="child-name">Elmir</div>
+            <div class="badges">
+                <span class="badge">1 yaş</span>
+                <span class="badge">Kiçik toy</span>
+            </div>
+            <div class="swipe-hint" id="swipeHint">Şəkilləri görmək üçün sağa-sola sürüşdürün</div>
         </div>
 
-        <div class="event-details">
-            <div class="detail-row">
-                <div class="detail-icon">📅</div>
+        <div class="details-section">
+            <div class="info-card">
+                <div class="info-icon">📅</div>
                 <div>
-                    <div class="detail-title">Tarix və Saat</div>
-                    <div class="detail-value">20 Dekabr 2026, saat 18:00</div>
+                    <div class="info-title">Tarix və Saat</div>
+                    <div class="info-value">20 Dekabr 2026, saat 18:00</div>
                 </div>
             </div>
 
-            <div class="detail-row">
-                <div class="detail-icon">🏛️</div>
+            <div class="info-card">
+                <div class="info-icon">🏛️</div>
                 <div>
-                    <div class="detail-title">Məkan</div>
-                    <div class="detail-value">Şəms Şadlıq Sarayı (Zal: Emerald Hall)</div>
+                    <div class="info-title">Məkan</div>
+                    <div class="info-value">Şəms Şadlıq Sarayı (Emerald Hall)</div>
                 </div>
             </div>
 
-            <a href="https://maps.app.goo.gl/YVw8Mzb5uUzgGKpF8" target="_blank" class="map-btn">
-                📍 Xəritədə Bax (Google Maps)
+            <a href="https://maps.app.goo.gl/YVw8Mzb5uUzgGKpF8" target="_blank" rel="noopener noreferrer" class="map-btn">
+                📍 Məkanı Xəritədə Aç (Google Maps)
             </a>
         </div>
 
-        <div class="footer-note">
-            Sizi aramızda görməkdən məmnun olarıq!
+        <div class="footer-box">
+            Əziz qonaqlarımızı səbirsizliklə gözləyirik!
         </div>
     </div>
 
+    <script>
+        // GitHub-a yükləyə biləcəyiniz şəkil faylları (1-dən 6-ya qədər)
+        const candidateFiles = [
+            "elmir1.jpg", "elmir1.jpeg", "elmir1.png",
+            "elmir2.jpg", "elmir2.jpeg", "elmir2.png",
+            "elmir3.jpg", "elmir3.jpeg", "elmir3.png",
+            "elmir4.jpg", "elmir4.jpeg", "elmir4.png",
+            "elmir5.jpg", "elmir5.jpeg", "elmir5.png",
+            "elmir6.jpg", "elmir6.jpeg", "elmir6.png"
+        ];
+
+        const track = document.getElementById("sliderTrack");
+        const dotsBox = document.getElementById("dotsBox");
+        const controls = document.getElementById("sliderControls");
+        const hint = document.getElementById("swipeHint");
+        const wrapper = document.getElementById("sliderWrapper");
+
+        let validImages = [];
+        let currentIndex = 0;
+
+        function checkImage(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(src);
+                img.onerror = () => resolve(null);
+                img.src = src + "?v=" + Date.now();
+            });
+        }
+
+        function renderSlider() {
+            track.innerHTML = "";
+            dotsBox.innerHTML = "";
+
+            if (validImages.length === 0) {
+                validImages = ["https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600"];
+            }
+
+            validImages.forEach((src, idx) => {
+                const slide = document.createElement("div");
+                slide.className = "slide-item";
+
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "Elmir — şəkil " + (idx + 1);
+
+                slide.appendChild(img);
+                track.appendChild(slide);
+
+                if (validImages.length > 1) {
+                    const dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.className = "dot" + (idx === 0 ? " active" : "");
+                    dot.setAttribute("aria-label", "Şəkil " + (idx + 1));
+                    dot.addEventListener("click", () => goToSlide(idx));
+                    dotsBox.appendChild(dot);
+                }
+            });
+
+            if (validImages.length <= 1) {
+                controls.style.display = "none";
+                hint.style.display = "none";
+            } else {
+                controls.style.display = "flex";
+                hint.style.display = "block";
+            }
+
+            goToSlide(0);
+        }
+
+        function goToSlide(index) {
+            const total = validImages.length;
+            if (total === 0) return;
+            currentIndex = (index + total) % total;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            const dots = dotsBox.querySelectorAll(".dot");
+            dots.forEach((d, i) => {
+                d.classList.toggle("active", i === currentIndex);
+            });
+        }
+
+        document.getElementById("prevBtn").addEventListener("click", () => goToSlide(currentIndex - 1));
+        document.getElementById("nextBtn").addEventListener("click", () => goToSlide(currentIndex + 1));
+
+        // Barmaq (touch) və maus ilə sağa-sola sürüşdürmə
+        let startX = 0;
+        let isDragging = false;
+
+        wrapper.addEventListener("touchstart", (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+        }, { passive: true });
+
+        wrapper.addEventListener("touchend", (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const endX = e.changedTouches[0].clientX;
+            const diff = endX - startX;
+            if (Math.abs(diff) > 40) {
+                if (diff < 0) goToSlide(currentIndex + 1);
+                else goToSlide(currentIndex - 1);
+            }
+        });
+
+        wrapper.addEventListener("mousedown", (e) => {
+            startX = e.clientX;
+            isDragging = true;
+        });
+
+        window.addEventListener("mouseup", (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const diff = e.clientX - startX;
+            if (Math.abs(diff) > 45) {
+                if (diff < 0) goToSlide(currentIndex + 1);
+                else goToSlide(currentIndex - 1);
+            }
+        });
+
+        Promise.all(candidateFiles.map(checkImage)).then((results) => {
+            // Eyni nömrəli şəkillərdən yalnız ilk tapılanı götürək ki, təkrarlanmasın
+            const seenNumbers = new Set();
+            validImages = results.filter((src) => {
+                if (!src) return false;
+                const cleanName = src.split("?")[0];
+                const match = cleanName.match(/elmir(\d+)/i);
+                if (match) {
+                    if (seenNumbers.has(match[1])) return false;
+                    seenNumbers.add(match[1]);
+                }
+                return true;
+            });
+            renderSlider();
+        });
+    </script>
 </body>
 </html>
