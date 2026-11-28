@@ -518,7 +518,7 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // 11 şəkli birbaşa elmir1.jpg ... elmir11.jpg kimi yükləyirik
+        // 11 şəkli yükləyirik: əvvəl .jpg, tapılmasa avtomatik .JPG yoxlayır
         const TOTAL_PHOTOS = 11;
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
@@ -538,6 +538,12 @@
                 const img = document.createElement("img");
                 img.src = `elmir${i}.jpg`;
                 img.alt = `Elmir — şəkil ${i}`;
+                img.onerror = function () {
+                    if (!this.dataset.triedUpper) {
+                        this.dataset.triedUpper = "1";
+                        this.src = `elmir${i}.JPG`;
+                    }
+                };
 
                 slide.appendChild(img);
                 track.appendChild(slide);
