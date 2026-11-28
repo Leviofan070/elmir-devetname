@@ -193,13 +193,11 @@
             width: 100%;
             height: 100%;
             flex-shrink: 0;
-            padding: 6px;
         }
         .slide-item img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            border-radius: 18px;
             display: block;
             pointer-events: none;
         }
@@ -209,17 +207,6 @@
             font-weight: 700;
             color: #78350f;
             margin-bottom: 8px;
-        }
-        .missing-note {
-            font-size: 11px;
-            color: #b91c1c;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            border-radius: 10px;
-            padding: 6px 10px;
-            margin: 0 auto 10px;
-            max-width: 340px;
-            display: none;
         }
 
         .slider-controls {
@@ -439,8 +426,7 @@
                 <div class="slider-track" id="sliderTrack"></div>
             </div>
 
-            <div class="photo-counter" id="photoCounter">Yüklənir...</div>
-            <div class="missing-note" id="missingNote"></div>
+            <div class="photo-counter" id="photoCounter">1 / 11</div>
 
             <div class="slider-controls" id="sliderControls">
                 <button type="button" class="nav-btn" id="prevBtn" aria-label="Əvvəlki şəkil">‹</button>
@@ -454,11 +440,11 @@
                 <div class="countdown-caption" id="countdownCaption">Bayram məclisinə qalan vaxt</div>
                 <div class="countdown-grid">
                     <div class="time-unit">
-                        <span class="time-num" id="daysVal">21</span>
+                        <span class="time-num" id="daysVal">00</span>
                         <span class="time-lbl">Gün</span>
                     </div>
                     <div class="time-unit">
-                        <span class="time-num" id="hoursVal">16</span>
+                        <span class="time-num" id="hoursVal">00</span>
                         <span class="time-lbl">Saat</span>
                     </div>
                     <div class="time-unit">
@@ -503,137 +489,79 @@
     </div>
 
     <script>
-        // Geri sayım: 20 Dekabr 2026, saat 18:00 (+04:00)
-        const EVENT_TIME = new Date("2026-12-20T18:00:00+04:00").getTime();
+        // Geri sayım: 20 Dekabr 2026, saat 18:00 (yerli vaxt ilə)
+        const targetDate = new Date(2026, 11, 20, 18, 0, 0);
 
-        function pad2(n) {
-            return n < 10 ? "0" + n : String(n);
+        function pad2(num) {
+            return num < 10 ? "0" + num : String(num);
         }
 
         function updateCountdown() {
-            const now = Date.now();
-            const diff = EVENT_TIME - now;
+            const now = new Date();
+            let diff = targetDate.getTime() - now.getTime();
 
-            const dEl = document.getElementById("daysVal");
-            const hEl = document.getElementById("hoursVal");
-            const mEl = document.getElementById("minutesVal");
-            const sEl = document.getElementById("secondsVal");
-            const capEl = document.getElementById("countdownCaption");
-
-            if (!dEl || !hEl || !mEl || !sEl) return;
-
-            if (isNaN(diff) || diff <= 0) {
-                dEl.textContent = "00";
-                hEl.textContent = "00";
-                mEl.textContent = "00";
-                sEl.textContent = "00";
-                if (capEl && diff <= 0) capEl.textContent = "Bayram məclisimiz başladı!";
-                return;
+            if (isNaN(diff) || diff < 0) {
+                diff = 0;
             }
 
-            const days = Math.floor(diff / 86400000);
-            const hours = Math.floor((diff % 86400000) / 3600000);
-            const minutes = Math.floor((diff % 3600000) / 60000);
-            const seconds = Math.floor((diff % 60000) / 1000);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
 
-            dEl.textContent = pad2(days);
-            hEl.textContent = pad2(hours);
-            mEl.textContent = pad2(minutes);
-            sEl.textContent = pad2(seconds);
+            document.getElementById("daysVal").textContent = pad2(days);
+            document.getElementById("hoursVal").textContent = pad2(hours);
+            document.getElementById("minutesVal").textContent = pad2(minutes);
+            document.getElementById("secondsVal").textContent = pad2(seconds);
         }
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // elmir1 - elmir11 şəkilləri (həm .jpg, həm .JPG və s.)
+        // 11 şəkli birbaşa elmir1.jpg ... elmir11.jpg kimi yükləyirik
         const TOTAL_PHOTOS = 11;
-        const EXTENSIONS = [".jpg", ".JPG", ".jpeg", ".JPEG", ".png", ".PNG"];
-
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
         const wrapper = document.getElementById("sliderWrapper");
         const photoCounter = document.getElementById("photoCounter");
-        const missingNote = document.getElementById("missingNote");
 
-        let totalSlides = 0;
         let currentIndex = 0;
 
-        function resolvePhotoUrl(num, extIdx) {
-            return new Promise((resolve) => {
-                if (extIdx >= EXTENSIONS.length) {
-                    resolve(null);
-                    return;
-                }
-                const candidate = `elmir${num}${EXTENSIONS[extIdx]}`;
-                const tester = new Image();
-                tester.onload = () => resolve(candidate);
-                tester.onerror = () => {
-                    resolvePhotoUrl(num, extIdx + 1).then(resolve);
-                };
-                tester.src = `${candidate}?t=${Date.now()}`;
-            });
-        }
-
-        function goToSlide(idx) {
-            if (totalSlides <= 0) {
-                photoCounter.textContent = "0 / 0";
-                return;
-            }
-            currentIndex = ((idx % totalSlides) + totalSlides) % totalSlides;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-            photoCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
-
-            const dots = dotsBox.querySelectorAll(".dot");
-            dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentIndex);
-            });
-        }
-
-        async function initGallery() {
-            const foundList = [];
-            const missingList = [];
-
-            for (let i = 1; i <= TOTAL_PHOTOS; i++) {
-                const url = await resolvePhotoUrl(i, 0);
-                if (url) {
-                    foundList.push({ num: i, url });
-                } else {
-                    missingList.push(`elmir${i}.jpg/.JPG`);
-                }
-            }
-
+        function buildGallery() {
             track.innerHTML = "";
             dotsBox.innerHTML = "";
 
-            foundList.forEach((item, idx) => {
+            for (let i = 1; i <= TOTAL_PHOTOS; i++) {
                 const slide = document.createElement("div");
                 slide.className = "slide-item";
 
                 const img = document.createElement("img");
-                img.src = item.url;
-                img.alt = `Elmir — şəkil ${item.num}`;
+                img.src = `elmir${i}.jpg`;
+                img.alt = `Elmir — şəkil ${i}`;
 
                 slide.appendChild(img);
                 track.appendChild(slide);
 
                 const dot = document.createElement("button");
                 dot.type = "button";
-                dot.className = "dot" + (idx === 0 ? " active" : "");
-                dot.setAttribute("aria-label", `Şəkil ${idx + 1}`);
-                dot.addEventListener("click", () => goToSlide(idx));
+                dot.className = "dot" + (i === 1 ? " active" : "");
+                dot.setAttribute("aria-label", `Şəkil ${i}`);
+                dot.addEventListener("click", () => goToSlide(i - 1));
                 dotsBox.appendChild(dot);
-            });
-
-            totalSlides = foundList.length;
-
-            if (missingList.length > 0) {
-                missingNote.style.display = "block";
-                missingNote.textContent = "Tapılmayan şəkillər: " + missingList.join(", ");
-            } else {
-                missingNote.style.display = "none";
             }
 
             goToSlide(0);
+        }
+
+        function goToSlide(idx) {
+            currentIndex = ((idx % TOTAL_PHOTOS) + TOTAL_PHOTOS) % TOTAL_PHOTOS;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            photoCounter.textContent = `${currentIndex + 1} / ${TOTAL_PHOTOS}`;
+
+            const dots = dotsBox.querySelectorAll(".dot");
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === currentIndex);
+            });
         }
 
         document.getElementById("prevBtn").addEventListener("click", () => goToSlide(currentIndex - 1));
@@ -673,7 +601,7 @@
             }
         });
 
-        initGallery();
+        buildGallery();
     </script>
 </body>
 </html>
