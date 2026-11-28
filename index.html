@@ -216,6 +216,17 @@
             color: #78350f;
             margin-bottom: 8px;
         }
+        .missing-note {
+            font-size: 11px;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 6px 10px;
+            margin: 0 auto 10px;
+            max-width: 340px;
+            display: none;
+        }
 
         .slider-controls {
             display: flex;
@@ -432,6 +443,7 @@
             </div>
 
             <div class="photo-counter" id="photoCounter">1 / 11</div>
+            <div class="missing-note" id="missingNote"></div>
 
             <div class="slider-controls" id="sliderControls">
                 <button type="button" class="nav-btn" id="prevBtn" aria-label="Əvvəlki şəkil">‹</button>
@@ -529,71 +541,71 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // elmir1.jpg - elmir11.jpg ardıcıl slayd sistemi
+        // elmir1.jpg - elmir11.jpg yoxlanması və slayd sistemi
         const TOTAL_PHOTOS = 11;
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
         const wrapper = document.getElementById("sliderWrapper");
         const photoCounter = document.getElementById("photoCounter");
+        const missingNote = document.getElementById("missingNote");
 
         let slides = [];
         let currentIndex = 0;
+        const missingFiles = [];
 
-        function buildSlides() {
+        function checkSinglePhoto(num) {
+            return new Promise((resolve) => {
+                const fileName = `elmir${num}.jpg`;
+                const img = new Image();
+                img.onload = () => resolve({ num, fileName, ok: true });
+                img.onerror = () => resolve({ num, fileName, ok: false });
+                img.src = `${fileName}?v=${Date.now()}`;
+            });
+        }
+
+        function renderLoadedSlides(loadedList) {
             track.innerHTML = "";
             dotsBox.innerHTML = "";
 
-            for (let i = 1; i <= TOTAL_PHOTOS; i++) {
+            loadedList.forEach((item, idx) => {
                 const slide = document.createElement("div");
                 slide.className = "slide-item";
 
                 const img = document.createElement("img");
-                img.src = `elmir${i}.jpg`;
-                img.alt = `Elmir — şəkil ${i}`;
-                img.onerror = function () {
-                    slide.style.display = "none";
-                    refreshActiveSlides();
-                };
+                img.src = `${item.fileName}?v=${Date.now()}`;
+                img.alt = `Elmir — şəkil ${item.num}`;
 
                 slide.appendChild(img);
                 track.appendChild(slide);
-            }
 
-            refreshActiveSlides();
-        }
-
-        function refreshActiveSlides() {
-            slides = Array.from(track.querySelectorAll(".slide-item")).filter(
-                (el) => el.style.display !== "none"
-            );
-
-            dotsBox.innerHTML = "";
-            slides.forEach((_, idx) => {
                 const dot = document.createElement("button");
                 dot.type = "button";
-                dot.className = "dot" + (idx === currentIndex ? " active" : "");
+                dot.className = "dot" + (idx === 0 ? " active" : "");
                 dot.setAttribute("aria-label", `Şəkil ${idx + 1}`);
                 dot.addEventListener("click", () => goToSlide(idx));
                 dotsBox.appendChild(dot);
             });
 
-            if (currentIndex >= slides.length) {
-                currentIndex = 0;
+            slides = Array.from(track.querySelectorAll(".slide-item"));
+
+            if (missingFiles.length > 0) {
+                missingNote.style.display = "block";
+                missingNote.textContent = "Tapılmayan fayllar: " + missingFiles.join(", ");
+            } else {
+                missingNote.style.display = "none";
             }
-            goToSlide(currentIndex);
+
+            goToSlide(0);
         }
 
         function goToSlide(index) {
             const total = slides.length;
-            if (total === 0) return;
+            if (total === 0) {
+                photoCounter.textContent = "0 / 0";
+                return;
+            }
             currentIndex = (index + total) % total;
-
-            // Görünən slaydlar arasında indeksi tapıb tam 100% sürüşdürək
-            const allSlides = Array.from(track.querySelectorAll(".slide-item"));
-            const targetSlide = slides[currentIndex];
-            const realPos = allSlides.indexOf(targetSlide);
-
-            track.style.transform = `translate3d(-${realPos * 100}%, 0, 0)`;
+            track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
             photoCounter.textContent = `${currentIndex + 1} / ${total}`;
 
             const dots = dotsBox.querySelectorAll(".dot");
@@ -639,7 +651,19 @@
             }
         });
 
-        buildSlides();
+        const checks = [];
+        for (let i = 1; i <= TOTAL_PHOTOS; i++) {
+            checks.push(checkSinglePhoto(i));
+        }
+
+        Promise.all(checks).then((results) => {
+            const okList = [];
+            results.forEach((r) => {
+                if (r.ok) okList.push(r);
+                else missingFiles.push(r.fileName);
+            });
+            renderLoadedSlides(okList);
+        });
     </script>
 </body>
 </html>
