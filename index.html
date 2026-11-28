@@ -23,7 +23,6 @@
             overflow-x: hidden;
         }
 
-        /* Saytın üzərində uçan effektlər */
         .flying-overlay {
             position: fixed;
             inset: 0;
@@ -80,7 +79,6 @@
             z-index: 5;
         }
 
-        /* Üst bayram hissəsi */
         .header-section {
             background: linear-gradient(155deg, #0f294a 0%, #1e4d8c 55%, #2b6cb0 100%);
             padding: 36px 22px 30px;
@@ -151,7 +149,6 @@
             margin: 0 auto;
         }
 
-        /* Şəkil bölməsi */
         .showcase-section {
             padding: 24px 20px 18px;
             text-align: center;
@@ -258,7 +255,6 @@
             background: #d97706;
         }
 
-        /* Elmir adı gözəl əl yazması */
         .child-name {
             font-family: 'Great Vibes', cursive;
             font-size: 48px;
@@ -270,7 +266,6 @@
             text-shadow: 0 2px 6px rgba(212, 175, 55, 0.25);
         }
 
-        /* Geri sayım */
         .countdown-box {
             background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
             border: 1.5px solid #eab308;
@@ -324,7 +319,6 @@
             margin-top: 6px;
         }
 
-        /* Məlumat bloku */
         .details-section {
             background: #f8fafc;
             padding: 20px;
@@ -489,7 +483,6 @@
     </div>
 
     <script>
-        // Geri sayım: 20 Dekabr 2026, saat 18:00 (yerli vaxt ilə)
         const targetDate = new Date(2026, 11, 20, 18, 0, 0);
 
         function pad2(num) {
@@ -499,10 +492,7 @@
         function updateCountdown() {
             const now = new Date();
             let diff = targetDate.getTime() - now.getTime();
-
-            if (isNaN(diff) || diff < 0) {
-                diff = 0;
-            }
+            if (isNaN(diff) || diff < 0) diff = 0;
 
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -518,8 +508,10 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // 11 şəkli yükləyirik: əvvəl .jpg, tapılmasa avtomatik .JPG yoxlayır
         const TOTAL_PHOTOS = 11;
+        const RAW_BASE = "https://raw.githubusercontent.com/Leviofan070/elmir-devetname/main/";
+        const UPPER_SET = new Set([4, 10, 11]);
+
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
         const wrapper = document.getElementById("sliderWrapper");
@@ -536,12 +528,15 @@
                 slide.className = "slide-item";
 
                 const img = document.createElement("img");
-                img.src = `elmir${i}.jpg`;
+                const primaryExt = UPPER_SET.has(i) ? ".JPG" : ".jpg";
+                const fallbackExt = UPPER_SET.has(i) ? ".jpg" : ".JPG";
+
                 img.alt = `Elmir — şəkil ${i}`;
+                img.src = `${RAW_BASE}elmir${i}${primaryExt}`;
                 img.onerror = function () {
-                    if (!this.dataset.triedUpper) {
-                        this.dataset.triedUpper = "1";
-                        this.src = `elmir${i}.JPG`;
+                    if (!this.dataset.swapped) {
+                        this.dataset.swapped = "1";
+                        this.src = `${RAW_BASE}elmir${i}${fallbackExt}`;
                     }
                 };
 
