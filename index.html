@@ -476,6 +476,10 @@
 </head>
 <body>
 
+    <audio id="bgMusic" preload="none" loop>
+        <source src="https://raw.githubusercontent.com/Leviofan070/elmir-devetname/main/musiqi.mp3" type="audio/mpeg">
+    </audio>
+
     <div class="flying-overlay" aria-hidden="true">
         <div class="fly-particle">🎈</div>
         <div class="fly-particle">✨</div>
@@ -732,46 +736,27 @@
             } catch (e) {}
         });
 
-        // Zərif musiqi qutusu melodiyası (yalnız basanda işləyir)
+        // MP3 musiqi idarəetməsi (musiqi.mp3)
         const musicBtn = document.getElementById("musicBtn");
-        let audioCtx = null;
-        let melodyTimer = null;
+        const bgMusic = document.getElementById("bgMusic");
         let isPlaying = false;
 
-        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
-        let noteIdx = 0;
-
-        function playNextNote() {
-            if (!isPlaying || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.value = notes[noteIdx % notes.length];
-            noteIdx++;
-
-            const now = audioCtx.currentTime;
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.9);
-        }
-
-        musicBtn.addEventListener("click", () => {
+        musicBtn.addEventListener("click", async () => {
             if (!isPlaying) {
-                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === "suspended") audioCtx.resume();
-                isPlaying = true;
-                musicBtn.classList.add("playing");
-                musicBtn.textContent = "⏸ Dayandır";
-                playNextNote();
-                melodyTimer = setInterval(playNextNote, 650);
+                try {
+                    await bgMusic.play();
+                    isPlaying = true;
+                    musicBtn.classList.add("playing");
+                    musicBtn.textContent = "⏸ Dayandır";
+                } catch (err) {
+                    musicBtn.textContent = "⚠️ Fayl tapılmadı";
+                    setTimeout(() => {
+                        if (!isPlaying) musicBtn.textContent = "🎵 Musiqi";
+                    }, 2000);
+                }
             } else {
+                bgMusic.pause();
                 isPlaying = false;
-                clearInterval(melodyTimer);
                 musicBtn.classList.remove("playing");
                 musicBtn.textContent = "🎵 Musiqi";
             }
