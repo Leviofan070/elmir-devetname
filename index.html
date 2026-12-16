@@ -745,10 +745,10 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // 1-dən 15-ə qədər olan bütün mövcud şəkilləri avtomatik tapır (.jpg və .JPG)
+        // 1-dən 15-ə qədər olan bütün mövcud şəkilləri avtomatik tapır (.jpg, .JPG, .jpeg, .JPEG)
         const MAX_PHOTOS = 15;
         const RAW_BASE = "https://raw.githubusercontent.com/Leviofan070/elmir-devetname/main/";
-        const UPPER_KNOWN = new Set([4, 10, 11]);
+        const EXTENSIONS = [".jpg", ".JPG", ".jpeg", ".JPEG"];
 
         const track = document.getElementById("sliderTrack");
         const dotsBox = document.getElementById("dotsBox");
@@ -768,15 +768,10 @@
         }
 
         async function findPhotoUrl(index) {
-            const firstExt = UPPER_KNOWN.has(index) ? ".JPG" : ".jpg";
-            const secondExt = UPPER_KNOWN.has(index) ? ".jpg" : ".JPG";
-
-            const firstTry = await checkImageExists(`${RAW_BASE}elmir${index}${firstExt}`);
-            if (firstTry) return firstTry;
-
-            const secondTry = await checkImageExists(`${RAW_BASE}elmir${index}${secondExt}`);
-            if (secondTry) return secondTry;
-
+            for (const ext of EXTENSIONS) {
+                const found = await checkImageExists(`${RAW_BASE}elmir${index}${ext}`);
+                if (found) return found;
+            }
             return null;
         }
 
